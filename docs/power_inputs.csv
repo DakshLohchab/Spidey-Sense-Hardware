@@ -1,0 +1,47 @@
+key,value,unit,status,range,conditions,url
+logic,3.3,V,documented,nominal,ESP32-S3 target only,https://raw.githubusercontent.com/espressif/esp-hardware-design-guidelines/8f537c0ddea4ea32ef544873c09bacf8bb91fe16/docs/en/schematic-checklist.rst
+esp_cap,500,mA,documented,minimum capability,"ESP32-S3 supply guidance, never sum as consumption",https://raw.githubusercontent.com/espressif/esp-hardware-design-guidelines/8f537c0ddea4ea32ef544873c09bacf8bb91fe16/docs/en/schematic-checklist.rst
+mic_sleep,0.8,mA,documented,max at stated condition,"Each INMP441, SCK stopped, CHIPEN high, 3.3 V",https://raw.githubusercontent.com/Belal-Elshinnawey/audio_spatial_filter/ea729d62cc6b914c73da9463f79cdebd0b2ddc56/INMP441.pdf
+mic_run,2.5,mA,documented,2.2 typ to 2.5 max,"Each INMP441 at 3.3 V, table conditions, verify at actual SCK",https://raw.githubusercontent.com/Belal-Elshinnawey/audio_spatial_filter/ea729d62cc6b914c73da9463f79cdebd0b2ddc56/INMP441.pdf
+imu,3.9,mA,documented,typ only,"MPU6050 six axes and DMP on, section 6.3",https://raw.githubusercontent.com/MatthewClar-k/Self-Balancing-Robot/7c032f02e117928658cf9a3f073a1eb8da3fe961/Datasheets/MPU6050.pdf
+mux,0.015,mA,documented,max at 3.6 V test point,"TCA9548A at 100 kHz no output load, proxy for 3.3 V",https://raw.githubusercontent.com/mcauser/micropython-tca9548a/1a80d15bd245028b0ce4657cc1bc3f023aa860cd/docs/tca9548a.pdf
+driver_off,0.007,mA,documented,4 to 7 uA typ/max,DRV2605L shutdown EN low at table conditions 3.6 V 25 C,https://raw.githubusercontent.com/ssheld/stm32-drv2605l-library/0df957210fdd4cb29c26862da4f544f0959bfc4f/datasheets/drv2605l_datasheet.pdf
+chip_vin,2.7,V,documented,>=2.7 for 1.5 A point,"TPS631000 feature condition, not cell cutoff",https://raw.githubusercontent.com/kiu/S32Battery/e2231e39cc0847e66cc50a371f5078a1a46e980a/hardware/datasheets/C5219190_TPS631000_buck-boost-converter.pdf
+chip_output,1.5,A,documented,conditional,"TPS631000 chip at 3.3 V out and VIN >= 2.7 V, no board guarantee",https://raw.githubusercontent.com/kiu/S32Battery/e2231e39cc0847e66cc50a371f5078a1a46e980a/hardware/datasheets/C5219190_TPS631000_buck-boost-converter.pdf
+q1,0.085,ohm,documented,max at stated point,"AO3401 at VGS -2.5 V ID -2 A TJ 25 C, hot resistance TBD",https://raw.githubusercontent.com/IliyaZak/Retekess-v115-firmware/b07899582edc7638927a03c445881b45c1054411/datasheet%27s/AO3401%5B1%5D.pdf
+target,1,A,assumed,requirement,"Continuous design target, not an observed load",N/A
+eta_demo,0.85,fraction,assumed,scenario only,"Illustrative only, no efficiency evidence",N/A
+vin_demo,3,V,assumed,scenario only,Illustrative U4 terminal voltage,N/A
+oc_demo,3,V,assumed,scenario only,Separate hypothetical open-circuit low-cell case,N/A
+cell_demo,0.05,ohm,assumed,scenario only,Example cell sag only,N/A
+leads_demo,0.04,ohm,assumed,scenario only,"Example input loop, connector and switch",N/A
+protection_demo,0.03,ohm,assumed,scenario only,Example pack protector plus fuse resistance,N/A
+pod_loop_demo,0.2,ohm,assumed,scenario only,Example far cable and contacts including return,N/A
+link_demo,0.01,ohm,assumed,scenario only,Example fitted bridge and joints,N/A
+step_demo,0.2,A,assumed,scenario only,Illustrative haptic branch load step and far load only,N/A
+duration_demo,20,us,assumed,scenario only,Example response delay,N/A
+cout_demo,47,uF,assumed,scenario only,Illustrative effective shared output capacitance only,N/A
+cin_demo,22,uF,assumed,scenario only,Illustrative effective module input capacitance only,N/A
+esr_demo,0.05,ohm,assumed,scenario only,Illustrative output capacitor ESR,N/A
+ramp_demo,1,ms,assumed,scenario only,"Hypothetical linear slew, not actual switch closure",N/A
+ceiling,4500,INR,assumed,requirement,"User delivered ceiling, whole build",N/A
+listing,338,INR,assumed,historical,"Brief cites seller listing, inaccessible, excludes delivery and taxes",https://robocraze.com/products/7semi-tps631000-dc-dc-buck-boost-converter-1-6v-5-5v-in-3-3v-1-5a-out
+esp_idle,,mA,unknown,TBD,Idle ESP32-S3,TBD
+esp_stream,,mA,unknown,TBD,Wi-Fi streaming rail waveform and duty,TBD
+devkit,,mA,unknown,TBD,"Regulator reverse path, USB bridge, LEDs and flash overhead",TBD
+breakouts,,mA,unknown,TBD,All excess board currents including LEDs,TBD
+pulls,,mA,unknown,TBD,"Bus duty and fitted pulls, reset and GPIO bias currents",TBD
+lra,,mA,unknown,TBD,One active driver total supply waveform including LRA and EN bias,TBD
+erm,,mA,unknown,TBD,One active driver total supply waveform including ERM start or stall and EN bias,TBD
+startup,,mA,unknown,TBD,"Concurrent board startup load, excluding modeled capacitance",TBD
+fault,,A,unknown,TBD,"Available cell fault and clearing waveform, compare downstream limited fault",TBD
+efficiency,,fraction,unknown,TBD,"Module versus voltage, load, temperature and mode",https://7semi.com/7semi-dc-dc-buck-boost-converter-1-6v-5-5v-in-3-3v-1-5a-out-tps631000/
+module_capacity,,A,unknown,TBD,Continuous over loaded VIN range and thermal envelope,https://7semi.com/7semi-dc-dc-buck-boost-converter-1-6v-5-5v-in-3-3v-1-5a-out-tps631000/
+cell_range,,V,unknown,TBD,Approved cell endpoints including charge max,TBD
+cutoff,,V,unknown,TBD,"Pack protection, reset and safe usable floor",TBD
+usable_energy,,Wh,unknown,TBD,"Capacity under load after cutoff, aging and temperature",TBD
+input_resistance,,ohm,unknown,TBD,"Cell, protection, leads, fuse, hot Q1, contacts and switch",TBD
+aux,,mA,unknown,TBD,Input-side parasitic loads outside converter efficiency,TBD
+pod_loop,,ohm,unknown,TBD,Actual worst cable and shared return,TBD
+installed_c,,uF,unknown,TBD,Effective input and output bypass inventory,TBD
+actual_price,,INR,unknown,TBD,"Full landed BOM including stock, tax and contingency",TBD

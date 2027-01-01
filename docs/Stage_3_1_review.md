@@ -1,5 +1,7 @@
 # Stage 3.1 • Signal wiring review
 
+> Historical record. Phase 3.2 retires the four-pin Hub J1 and U1 5V mapping. See the [current review](Stage_3_2_review.md). For the original evidence use [the archived tree](https://github.com/DakshLohchab/Spidey-Sense-Hardware/tree/db322989599e4025bca1646134e800fc625a64ad).
+
 **DRAFT — HOLD before purchasing, powering or assigning footprints.** The two projects model breakout interfaces. U pin numbers are local logical IDs. Use the signal names and [pin map](pinmap.csv) to identify the reference board contacts. No board measurements, supply design, firmware tests or actuator selection are implied.
 
 | Editable project | Drawing | KiCad XML | Raw ERC | Errors | Warnings |

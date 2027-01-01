@@ -1,8 +1,20 @@
 board,reference,exact_candidate_module,logical_pin,signal,physical_pad,viewing_side,evidence,confidence,measurement_needed,approval
-Hub,J1,Legacy power boundary only,1,SWITCH / 5V_SW,TBD,TBD,Stage 3.1 schematic,logical only,Review supply interface and sequence before physical mapping,HOLD
-Hub,J1,Legacy power boundary only,2,LOGIC / 3V3_L,TBD,TBD,Stage 3.1 schematic,logical only,Review supply interface and sequence before physical mapping,HOLD
-Hub,J1,Legacy power boundary only,3,HAPTIC / 3V3_H,TBD,TBD,Stage 3.1 schematic,logical only,Review supply interface and sequence before physical mapping,HOLD
-Hub,J1,Legacy power boundary only,4,COMMON / GND,TBD,TBD,Stage 3.1 schematic,logical only,Review supply interface and sequence before physical mapping,HOLD
+Hub,C1,100n DNP option,1,BAT_SW,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C1,100n DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C2,10u DNP option,1,BAT_SW,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C2,10u DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C3,100n DNP option,1,3V3_L,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C3,100n DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C4,10u DNP option,1,3V3_L,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C4,10u DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C5,100n DNP option,1,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C5,100n DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C6,10u DNP option,1,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C6,10u DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,F1,DC fuse TBD,1,IN / PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Coordinate interrupt rating, time-current curve and pack protection",HOLD
+Hub,F1,DC fuse TBD,2,OUT / FUSED,TBD,TBD,Phase 3.2 design intent,logical only,"Coordinate interrupt rating, time-current curve and pack protection",HOLD
+Hub,J1,Polarized protected 1S input TBD,1,PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Verify lead protection, polarity at mating face and DC rating",HOLD
+Hub,J1,Polarized protected 1S input TBD,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Verify lead protection, polarity at mating face and DC rating",HOLD
 Hub,J2,Keyed 2x6 plug SKU TBD,1,GND,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
 Hub,J2,Keyed 2x6 plug SKU TBD,2,BCLK / BCLK_F,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
 Hub,J2,Keyed 2x6 plug SKU TBD,3,GND,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
@@ -51,6 +63,20 @@ Hub,J5,Keyed 2x6 plug SKU TBD,9,GND,TBD,TBD,cable.csv electrical IDs only,logica
 Hub,J5,Keyed 2x6 plug SKU TBD,10,HAPTIC / 3V3_H,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
 Hub,J5,Keyed 2x6 plug SKU TBD,11,EN / EN_L,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
 Hub,J5,Keyed 2x6 plug SKU TBD,12,GND,TBD,TBD,cable.csv electrical IDs only,logical only,"Check mating face, key, stripe, pitch, relief and isolated continuity",HOLD
+Hub,Q1,AO3401 provisional,1,G / Q_GATE,TBD,TBD,AOS AO3401 rev 6 device only,logical only,"Check pinout, body diode, adapter, low drive and thermal limits",HOLD
+Hub,Q1,AO3401 provisional,2,S / PROTECTED,TBD,TBD,AOS AO3401 rev 6 device only,logical only,"Check pinout, body diode, adapter, low drive and thermal limits",HOLD
+Hub,Q1,AO3401 provisional,3,D / FUSED,TBD,TBD,AOS AO3401 rev 6 device only,logical only,"Check pinout, body diode, adapter, low drive and thermal limits",HOLD
+Hub,R22,10k provisional,1,Q_GATE,TBD,TBD,Phase 3.2 design intent,logical only,Check gate leakage and reset/startup waveform,HOLD
+Hub,R22,10k provisional,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,Check gate leakage and reset/startup waveform,HOLD
+Hub,R23,0R current-rated bridge TBD,1,3V3_L,TBD,TBD,Phase 3.2 design intent,logical only,Check loop drop and pulse heating with link fitted,HOLD
+Hub,R23,0R current-rated bridge TBD,2,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,Check loop drop and pulse heating with link fitted,HOLD
+Hub,SW1,DC master TBD,1,IN / PROTECTED,TBD,TBD,Phase 3.2 design intent,logical only,"Check inrush, contact resistance and DC break rating",HOLD
+Hub,SW1,DC master TBD,2,OUT / BAT_SW,TBD,TBD,Phase 3.2 design intent,logical only,"Check inrush, contact resistance and DC break rating",HOLD
+Hub,TP10,Test access TBD,1,PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
+Hub,TP11,Test access TBD,1,FUSED,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
+Hub,TP12,Test access TBD,1,PROTECTED,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
+Hub,TP13,Test access TBD,1,BAT_SW,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
+Hub,TP14,Test access TBD,1,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,1,GPIO4 / BCLK,TBD,TBD,DevKitC-1 v1.1 reference only J1.4,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,2,GPIO5 / WS,TBD,TBD,DevKitC-1 v1.1 reference only J1.5,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,3,GPIO6 / DATA_FB,TBD,TBD,DevKitC-1 v1.1 reference only J1.6,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
@@ -64,7 +90,7 @@ Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,10,GPIO13 / EN_R,TBD,TBD,DevKitC-1 v1.1
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,11,GPIO14 / RESET_N,TBD,TBD,DevKitC-1 v1.1 reference only J1.20,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,12,GPIO15 / EN_B,TBD,TBD,DevKitC-1 v1.1 reference only J1.8,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,13,GPIO16 / EN_L,TBD,TBD,DevKitC-1 v1.1 reference only J1.9,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
-Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,14,5V / 5V_SW,TBD,TBD,DevKitC-1 v1.1 reference only,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
+Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,14,3V3 / 3V3_L,TBD,TBD,DevKitC-1 v1.1 reference only,logical only,"Check 3V3 injection, regulator reverse paths and socket removal for USB",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,15,GND,TBD,TBD,DevKitC-1 v1.1 reference only,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U2,TCA9548A breakout SKU TBD,1,SDA,TBD,TBD,TI SCPS207G chip only,logical only,"Trace channels, RESET access, straps and all pull-up rails",HOLD
 Hub,U2,TCA9548A breakout SKU TBD,2,SCL,TBD,TBD,TI SCPS207G chip only,logical only,"Trace channels, RESET access, straps and all pull-up rails",HOLD
@@ -87,6 +113,10 @@ Hub,U3,MPU6050 breakout SKU TBD,2,SCL,TBD,TBD,PS-MPU-6000A-00 chip only,logical 
 Hub,U3,MPU6050 breakout SKU TBD,3,AD0 / GND,TBD,TBD,PS-MPU-6000A-00 chip only,logical only,"Check AD0, regulator dropout, VLOGIC, pulls and header order",HOLD
 Hub,U3,MPU6050 breakout SKU TBD,4,VCC / 3V3_L,TBD,TBD,PS-MPU-6000A-00 chip only,logical only,"Check AD0, regulator dropout, VLOGIC, pulls and header order",HOLD
 Hub,U3,MPU6050 breakout SKU TBD,5,GND,TBD,TBD,PS-MPU-6000A-00 chip only,logical only,"Check AD0, regulator dropout, VLOGIC, pulls and header order",HOLD
+Hub,U4,7Semi TPS631000 TIFDC0072 candidate,1,VIN / BAT_SW,TBD,TBD,"SLVSFH3C chip only, board unverified",logical only,"Verify returns, controls, bypass, reverse paths, load steps and thermal envelope",HOLD
+Hub,U4,7Semi TPS631000 TIFDC0072 candidate,2,GND_IN / GND,TBD,TBD,"SLVSFH3C chip only, board unverified",logical only,"Verify returns, controls, bypass, reverse paths, load steps and thermal envelope",HOLD
+Hub,U4,7Semi TPS631000 TIFDC0072 candidate,3,VOUT_3V3 / 3V3_L,TBD,TBD,"SLVSFH3C chip only, board unverified",logical only,"Verify returns, controls, bypass, reverse paths, load steps and thermal envelope",HOLD
+Hub,U4,7Semi TPS631000 TIFDC0072 candidate,4,GND_OUT / GND,TBD,TBD,"SLVSFH3C chip only, board unverified",logical only,"Verify returns, controls, bypass, reverse paths, load steps and thermal envelope",HOLD
 Pod,J1,Hybrid solder terminations TBD,1,GND,TBD,TBD,cable.csv electrical IDs only,logical only,"Confirm wire 1 and actual solder view, cable exit, flex relief and continuity on all four",HOLD
 Pod,J1,Hybrid solder terminations TBD,2,BCLK,TBD,TBD,cable.csv electrical IDs only,logical only,"Confirm wire 1 and actual solder view, cable exit, flex relief and continuity on all four",HOLD
 Pod,J1,Hybrid solder terminations TBD,3,GND,TBD,TBD,cable.csv electrical IDs only,logical only,"Confirm wire 1 and actual solder view, cable exit, flex relief and continuity on all four",HOLD
@@ -119,6 +149,3 @@ Pod,U2,SmartElex DRV2605L revision TBD,5,VDD / 3V3_H,TBD,TBD,"TI SLOS854C chip o
 Pod,U2,SmartElex DRV2605L revision TBD,6,GND,TBD,TBD,"TI SLOS854C chip only, board photo unverified",logical only,"Trace EN bias, PU jumper, IN/TRIG, VDD bypass, REG cap and header on all four",HOLD
 Pod,U2,SmartElex DRV2605L revision TBD,7,OUT+ / MOT_P,TBD,TBD,"TI SLOS854C chip only, board photo unverified",logical only,"Trace EN bias, PU jumper, IN/TRIG, VDD bypass, REG cap and header on all four",HOLD
 Pod,U2,SmartElex DRV2605L revision TBD,8,OUT- / MOT_N,TBD,TBD,"TI SLOS854C chip only, board photo unverified",logical only,"Trace EN bias, PU jumper, IN/TRIG, VDD bypass, REG cap and header on all four",HOLD
-Future 3.2,TBD,7Semi TPS631000 TIFDC0072,TBD,Input,TBD,TBD,"Brief candidate, vendor listing inaccessible",unverified,"Confirm module revision, terminal order, current envelope, reverse paths and heat",HOLD
-Future 3.2,TBD,7Semi TPS631000 TIFDC0072,TBD,Output 3V3,TBD,TBD,"Brief candidate, vendor listing inaccessible",unverified,"Confirm module revision, terminal order, current envelope, reverse paths and heat",HOLD
-Future 3.2,TBD,7Semi TPS631000 TIFDC0072,TBD,Return,TBD,TBD,"Brief candidate, vendor listing inaccessible",unverified,"Confirm module revision, terminal order, current envelope, reverse paths and heat",HOLD

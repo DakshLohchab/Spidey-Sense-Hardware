@@ -17,6 +17,7 @@ for name in Hub Pod; do
     done
 done
 WIRING_REPORTS="$stage" python3 tests/test_wiring.py
+python3 -B tests/test_power.py
 mkdir -p reports
 cp "$stage"/{Hub,Pod}.{rpt,xml,pdf} reports/
-echo "Regression passed with six unresolved power errors. Power and fabrication on HOLD."
+echo "Regression passed with five unresolved power errors. Power and fabrication on HOLD."

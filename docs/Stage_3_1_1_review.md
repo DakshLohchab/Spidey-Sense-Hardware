@@ -1,5 +1,7 @@
 # Phase 3.1.1 • Compatibility and interface review
 
+> Historical record. Phase 3.2 retires the four-pin Hub J1 and U1 5V mapping. See the [current review](Stage_3_2_review.md). For the original evidence use [the archived tree](https://github.com/DakshLohchab/Spidey-Sense-Hardware/tree/db322989599e4025bca1646134e800fc625a64ad).
+
 **Digital review — PASS for the logical wiring only.** One hub and four copies of one pod. **Powering and fabrication — HOLD.** Six real ERC findings remain. No board was measured, powered or ordered. No pad assignment, routing or supply design was made.
 
 ## Evidence and reproduction
