@@ -22,7 +22,7 @@ case "$FAULT:$file" in
         cat "reports/$file" > "$out"
         echo '[unexpected]: additional error' >> "$out"
         echo '    ; error' >> "$out" ;;
-    wrong:Hub.rpt) sed 's/U1 Pin 14/U1 Pin 13/' "reports/$file" > "$out" ;;
+    wrong:Hub.rpt) sed 's/U1 Pin 15/U1 Pin 13/' "reports/$file" > "$out" ;;
     *) cp "reports/$file" "$out" ;;
 esac
 '''
@@ -32,7 +32,7 @@ class Pipeline(unittest.TestCase):
     def run_case(self, fault):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in ("tests", "docs"):
+            for name in ("tests", "docs", "tools"):
                 shutil.copytree(ROOT / name, root / name)
             (root / "reports").mkdir()
             files = [REPORTS / f"{name}.{ext}" for name in ("Pod", "Hub")

@@ -1,4 +1,4 @@
-"""Compare KiCad XML with the Stage 3.1 contract. No KiCad Python bindings needed."""
+"""Compare KiCad XML with the Phase 3.2 contract. No KiCad Python bindings needed."""
 import csv
 import os
 import re
@@ -20,6 +20,17 @@ with (ROOT / "tests/stage_3_1_endpoints.csv").open() as stream:
         BASE[key] = row["net"], row["type"]
         if row["module_function"]:
             MODULES[key] = row["module_function"]
+
+
+# Design intent, independent of the XML under test. J1 is replaced in full.
+MODULES["Hub", "U1", 14] = "3V3"
+POWER_FUNCTIONS = {
+    "J1": ("PACK_POS", "GND"), "F1": ("IN", "OUT"), "Q1": ("G", "S", "D"),
+    "SW1": ("IN", "OUT"), "U4": ("VIN", "GND_IN", "VOUT_3V3", "GND_OUT"),
+}
+for ref, names in POWER_FUNCTIONS.items():
+    for pin, name in enumerate(names, 1):
+        MODULES["Hub", ref, pin] = name
 
 
 def canonical(board, ref, pin, raw):
@@ -64,7 +75,7 @@ class Board:
                     raise ValueError(f"Duplicate XML endpoint {key}")
                 self.pins[key] = net.get("name").removeprefix("/")
                 self.types[key] = node.get("pintype")
-                if ref.startswith("U"):
+                if ref.startswith("U") or (name == "Hub" and ref in POWER_FUNCTIONS):
                     fn = ref, canonical(name, ref, number, node.get("pinfunction"))
                     if fn in self.functions:
                         raise ValueError(f"Duplicate module signal {fn}")
@@ -77,6 +88,9 @@ class Board:
     def endpoint_map(self):
         return {(self.name, ref, pin): (net, self.types[ref, pin])
                 for (ref, pin), net in self.pins.items()}
+
+    def fitted(self, ref):
+        return self.parts[ref].find("property[@name='dnp']") is None
 
     def signal(self, ref, function):
         return self.pins[self.functions[ref, function]]
@@ -98,17 +112,118 @@ class Wiring(unittest.TestCase):
         self.assertEqual((board.pins[ref, 1], board.pins[ref, 2]), (left, right), ref)
 
     def test_endpoint_delta(self):
-        self.assertEqual(self.h.endpoint_map() | self.p.endpoint_map(),
-                         BASE | {("Pod", "TP1", 1): ("EN", "passive")})
+        expected = {k: v for k, v in BASE.items() if k[:2] != ("Hub", "J1")}
+        expected["Pod", "TP1", 1] = ("EN", "passive")
+        expected["Hub", "U1", 14] = (LOGIC, "power_in")
+        new = {
+            "J1": ("PACK_POS", GROUND), "F1": ("PACK_POS", "FUSED"),
+            "Q1": ("Q_GATE", "PROTECTED", "FUSED"), "R22": ("Q_GATE", GROUND),
+            "SW1": ("PROTECTED", "BAT_SW"), "U4": ("BAT_SW", GROUND, LOGIC, GROUND),
+            "R23": (LOGIC, HAPTIC), "TP10": ("PACK_POS",), "TP11": ("FUSED",),
+            "TP12": ("PROTECTED",), "TP13": ("BAT_SW",), "TP14": (GROUND,),
+        }
+        for i, rail in enumerate(["BAT_SW", LOGIC, HAPTIC]):
+            for j in (1, 2):
+                new[f"C{2*i+j}"] = (rail, GROUND)
+        types = {("Q1", 1): "input", ("U4", 1): "power_in", ("U4", 2): "power_in",
+                 ("U4", 3): "power_out", ("U4", 4): "power_in"}
+        for ref, nets in new.items():
+            for pin, net in enumerate(nets, 1):
+                expected["Hub", ref, pin] = net, types.get((ref, pin), "passive")
+        self.assertEqual(self.h.endpoint_map() | self.p.endpoint_map(), expected)
+
+    def check_power(self, h):
+        # Fitted topology only. U4 is a conversion boundary, R23 a conductive edge.
+        dnp = {f"R{i}" for i in range(12, 22)} | {f"C{i}" for i in range(1, 7)}
+        fitted = {ref for ref in h.parts if h.fitted(ref)}
+        self.assertEqual(set(h.parts) - fitted, dnp)
+        self.assertTrue(all(self.p.fitted(ref) for ref in self.p.parts))
+        for ref, kind in {"F1": "Fuse", "Q1": "Q_PMOS_GSD", "SW1": "Disconnect",
+                          "U4": "BuckBoost", "R23": "R", "J1": "Pack"}.items():
+            self.assertIn(ref, fitted)
+            self.assertEqual(h.parts[ref].find("libsource").get("part"), kind)
+        def pair(ref, a, b):
+            return h.signal(ref, a), h.signal(ref, b)
+        self.assertEqual(pair("J1", "PACK_POS", "GND"), ("PACK_POS", GROUND))
+        self.assertEqual(pair("F1", "IN", "OUT"), ("PACK_POS", "FUSED"))
+        self.assertEqual(pair("Q1", "D", "S"), ("FUSED", "PROTECTED"))
+        self.assertEqual(h.signal("Q1", "G"), "Q_GATE")
+        self.part(h, "R22", "10k", "Q_GATE", GROUND)
+        self.assertEqual(pair("SW1", "IN", "OUT"), ("PROTECTED", "BAT_SW"))
+        self.assertEqual(pair("U4", "VIN", "VOUT_3V3"), ("BAT_SW", LOGIC))
+        self.assertEqual(pair("U4", "GND_IN", "GND_OUT"), (GROUND, GROUND))
+        self.assertEqual(h.signal("U1", "3V3"), LOGIC)
+        self.part(h, "R23", "0R", LOGIC, HAPTIC)
+        for jack in ["J2", "J3", "J4", "J5"]:
+            self.assertEqual((h.pins[jack, 6], h.pins[jack, 10]), (LOGIC, HAPTIC))
+        for pin in ("PACK_POS", "FUSED", "PROTECTED", "BAT_SW"):
+            active = {ref for ref, _ in h.endpoints(pin) if ref in fitted}
+            self.assertEqual(active, {
+                "PACK_POS": {"J1", "F1", "TP10"}, "FUSED": {"F1", "Q1", "TP11"},
+                "PROTECTED": {"Q1", "SW1", "TP12"}, "BAT_SW": {"SW1", "U4", "TP13"},
+            }[pin])
+
+    def test_pin_audit(self):
+        audit = {}
+        for row in rows("module_pin_audit.csv"):
+            key = row["board"], row["reference"], int(row["logical_pin"])
+            self.assertNotIn(key, audit)
+            audit[key] = row["signal"].split(" / ")[-1]
+        expected = {}
+        for board in (self.h, self.p):
+            for (ref, pin), net in board.pins.items():
+                if (ref.startswith(("U", "J")) or (board is self.p and ref == "TP1")
+                        or (board is self.h and (ref in POWER_FUNCTIONS or ref.startswith("C")
+                            or ref in {"R22", "R23", "TP10", "TP11", "TP12", "TP13", "TP14"}))):
+                    expected[board.name, ref, pin] = net
+        self.assertEqual(audit, expected)
+
+    def test_reject_changed_pod_contact(self):
+        self.p.pins["J1", 6] = HAPTIC
+        with self.assertRaisesRegex(AssertionError, "F.6 pod contact"):
+            self.assembly()
+
+    def test_power_path(self):
+        self.check_power(self.h)
+        for i, rail in enumerate(["BAT_SW", LOGIC, HAPTIC]):
+            self.part(self.h, f"C{2*i+1}", "100n", rail, GROUND, True)
+            self.part(self.h, f"C{2*i+2}", "10u", rail, GROUND, True)
+
+    def test_reject_power_faults(self):
+        for ref, pin, net in [("F1", 2, "PACK_POS"), ("SW1", 1, "FUSED"),
+                              ("SW1", 2, "PROTECTED"), ("U1", 14, "5V_SW"),
+                              ("U1", 14, "PACK_POS"), ("U4", 4, "NC"), ("J2", 10, LOGIC)]:
+            with self.subTest(ref=ref, pin=pin, net=net), self.assertRaises(AssertionError):
+                h = Board("Hub")
+                h.pins[ref, pin] = net
+                self.check_power(h)
+        h = Board("Hub")
+        for pin in h.endpoints(HAPTIC):
+            h.pins[pin] = LOGIC
+        with self.assertRaises(AssertionError):
+            self.check_power(h)
+        for ref in ("R23", "Q1", "R22"):
+            h = Board("Hub")
+            ET.SubElement(h.parts[ref], "property", name="dnp")
+            with self.subTest(missing=ref), self.assertRaises(AssertionError):
+                self.check_power(h)
+
+    def test_reject_wrong_power_functions(self):
+        for ref, pin, wrong in [("U1", "14", "5V"), ("U4", "1", "VOUT_3V3"),
+                                ("Q1", "3", "S_3")]:
+            xml = ET.parse(REPORTS / "Hub.xml")
+            xml.find(f"nets/net/node[@ref='{ref}'][@pin='{pin}']").set("pinfunction", wrong)
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                Board("Hub", xml)
 
     def test_erc_findings(self):
         # KiCad 10 appends its default ignored-check list after the summary.
-        for name, pins in [("Hub", [("U1", "14"), ("U1", "15"), ("U2", "7")]),
+        for name, pins in [("Hub", [("U1", "15"), ("U4", "1")]),
                            ("Pod", [("U1", "5"), ("U1", "6"), ("U2", "5")])]:
             report = (REPORTS / (name + ".rpt")).read_text(encoding="utf-8")
             summary = re.findall(
                 r"ERC messages:\s*(\d+)\s+Errors:?\s*(\d+)\s+Warnings:?\s*(\d+)", report)
-            self.assertEqual(summary, [("3", "3", "0")], name)
+            self.assertEqual(summary, [(str(len(pins)), str(len(pins)), "0")], name)
             blocks = re.split(r"(?m)^\s*(?=\[\w+\]:)", report)[1:]
             actual = []
             for block in blocks:
@@ -135,7 +250,7 @@ class Wiring(unittest.TestCase):
         self.assertEqual({int(r["GPIO"]): (int(r["reference_J1_only"]), r["net"], r["mode"])
                           for r in mapping}, contract)
         self.assertEqual({fn for ref, fn in self.h.functions if ref == "U1"},
-                         {"5V", "GND"} | {f"GPIO{i}" for i in contract})
+                         {"3V3", "GND"} | {f"GPIO{i}" for i in contract})
         for gpio, (_, net, mode) in contract.items():
             pin = self.h.functions["U1", f"GPIO{gpio}"]
             self.assertEqual(self.h.pins[pin], net)
@@ -168,16 +283,16 @@ class Wiring(unittest.TestCase):
         for i, bus in enumerate("SDA SCL SC0 SD0 SC1 SD1 SC2 SD2 SC3 SD3".split()):
             self.part(self.h, f"R{12+i}", "4k7", bus, LOGIC if i < 2 else HAPTIC, True)
         self.assertEqual({r for r in self.h.parts if r.startswith("R")},
-                         {f"R{i}" for i in range(1, 22)})
+                         {f"R{i}" for i in range(1, 24)})
         self.assertEqual({r for r in self.p.parts if r.startswith("R")}, {"R1", "R2"})
 
     def test_boundaries_and_probes(self):
-        for i, net in enumerate(["5V_SW", LOGIC, HAPTIC, GROUND], 1):
+        for i, net in enumerate(["PACK_POS", GROUND], 1):
             self.assertEqual(self.h.pins["J1", i], net)
         for ref in ["U1", "U2", "U3"]:
             self.assertEqual(self.h.signal(ref, "GND"), GROUND)
-            self.assertEqual(self.h.signal(ref, "5V" if ref == "U1" else "VCC"),
-                             "5V_SW" if ref == "U1" else LOGIC)
+            self.assertEqual(self.h.signal(ref, "3V3" if ref == "U1" else "VCC"),
+                             LOGIC)
         self.assertEqual({self.h.pins[f"TP{i}", 1] for i in range(1, 10)},
                          {"BCLK", "WS", "DATA_FB", "DATA_RL", "SCL", "SDA", LOGIC, HAPTIC, GROUND})
 
@@ -289,7 +404,7 @@ class ExportCompatibility(unittest.TestCase):
             xml = ET.parse(REPORTS / f"{name}.xml")
             for node in xml.findall("nets/net/node"):
                 ref, pin = node.get("ref"), int(node.get("pin"))
-                if ref.startswith("U"):
+                if ref.startswith("U") or (name == "Hub" and ref in POWER_FUNCTIONS):
                     node.set("pinfunction", MODULES[name, ref, pin])
             plain = Board(name, xml)
             nets = xml.find("nets")
@@ -297,7 +412,7 @@ class ExportCompatibility(unittest.TestCase):
             for net in nets:
                 net[:] = reversed(net)
                 for node in net:
-                    if node.get("ref").startswith("U"):
+                    if (name, node.get("ref"), int(node.get("pin"))) in MODULES:
                         node.set("pinfunction", node.get("pinfunction") + "_" + node.get("pin"))
             suffixed = Board(name, xml)
             self.assertEqual(plain.endpoint_map(), suffixed.endpoint_map())
