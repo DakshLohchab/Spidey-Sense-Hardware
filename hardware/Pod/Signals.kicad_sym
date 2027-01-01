@@ -1,9 +1,9 @@
 (kicad_symbol_lib (version 20231120) (generator kicad_symbol_editor)
-(symbol "Link" (pin_names (offset 1.27) )
+(symbol "Solder12" (pin_names (offset 1.27) )
  (exclude_from_sim no) (in_bom yes) (on_board yes)
- (property "Reference" "J" (at 0.0 6.35 0) (effects (font (size 1.27 1.27)) )) (property "Value" "Link" (at 0.0 3.81 0) (effects (font (size 1.27 1.27)) )) (property "Footprint" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
- (symbol "Link_0_1" (rectangle (start -12.7 2.54) (end 12.7 -44.45) (stroke (width 0.254) (type default)) (fill (type background))))
- (symbol "Link_1_1"
+ (property "Reference" "J" (at 0.0 6.35 0) (effects (font (size 1.27 1.27)) )) (property "Value" "Solder12" (at 0.0 3.81 0) (effects (font (size 1.27 1.27)) )) (property "Footprint" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (symbol "Solder12_0_1" (rectangle (start -12.7 2.54) (end 12.7 -44.45) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "Solder12_1_1"
 (pin passive line (at -17.78 0.0 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)) )) (number "1" (effects (font (size 1.27 1.27)) )))
 (pin passive line (at -17.78 -3.81 0) (length 5.08) (name "BCLK" (effects (font (size 1.27 1.27)) )) (number "2" (effects (font (size 1.27 1.27)) )))
 (pin passive line (at -17.78 -7.62 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)) )) (number "3" (effects (font (size 1.27 1.27)) )))
@@ -16,6 +16,13 @@
 (pin passive line (at -17.78 -34.29 0) (length 5.08) (name "HAPTIC" (effects (font (size 1.27 1.27)) )) (number "10" (effects (font (size 1.27 1.27)) )))
 (pin passive line (at -17.78 -38.1 0) (length 5.08) (name "EN" (effects (font (size 1.27 1.27)) )) (number "11" (effects (font (size 1.27 1.27)) )))
 (pin passive line (at -17.78 -41.91 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)) )) (number "12" (effects (font (size 1.27 1.27)) )))
+))
+(symbol "Probe" (pin_names (offset 1.27) (hide yes)) (pin_numbers (hide yes))
+ (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "TP" (at 0.0 6.35 0) (effects (font (size 1.27 1.27)) )) (property "Value" "Probe" (at 0.0 3.81 0) (effects (font (size 1.27 1.27)) )) (property "Footprint" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0.0 0.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (symbol "Probe_0_1" (circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none))))
+ (symbol "Probe_1_1"
+(pin passive line (at -3.81 0.0 0) (length 2.54) (name "~" (effects (font (size 1.27 1.27)) )) (number "1" (effects (font (size 1.27 1.27)) )))
 ))
 (symbol "Microphone" (pin_names (offset 1.27) )
  (exclude_from_sim no) (in_bom yes) (on_board yes)

@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/workspace/Spidey-Sense-Hardware/hardware/Hub/Hub.kicad_sch</source>
-    <date>2027-01-01T10:56:49+0000</date>
+    <date>2027-01-01T16:53:31+0000</date>
     <tool>Eeschema 9.0.2+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>SPIDY SENSE   /   HUB     -     DRAFT</title>
         <company>Signal interfaces   /   HOLD for review</company>
-        <rev>3.1</rev>
+        <rev>3.1.1</rev>
         <date/>
         <source>Hub.kicad_sch</source>
         <comment number="1" value=""/>
@@ -25,7 +25,7 @@
   </design>
   <components>
     <comp ref="J1">
-      <value>3.2 / unresolved</value>
+      <value>LEGACY / provisional</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>

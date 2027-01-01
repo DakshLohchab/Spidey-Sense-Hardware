@@ -1,0 +1,1241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/tmp/tmp.b7Y2giGfps/clean10/hardware/Hub/Hub.kicad_sch</source>
+    <date>2027-01-01T16:53:48</date>
+    <tool>Eeschema 10.0.9+1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SPIDY SENSE   /   HUB     -     DRAFT</title>
+        <company>Signal interfaces   /   HOLD for review</company>
+        <rev>3.1.1</rev>
+        <date/>
+        <source>Hub.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>LEGACY / provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Boundary" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0daded1e-2dbd-4f8d-bdb3-40191d04531c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>KEYED 2x6</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Link" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c52af48-0031-4482-a054-54e24931f336</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>KEYED 2x6</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Link" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ebd8771-1c34-4992-8929-daca24898852</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>KEYED 2x6</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Link" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dbf6a33a-8cef-4d7f-8af4-6f74f212dd6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>KEYED 2x6</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Link" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa31f0c0-e81b-4932-b6ee-ef69da2702e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1f8d8917-3dc3-4baf-845b-2f5e92a2da16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d56a19cd-9bb8-426b-bd13-b471f857b6ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>234910b3-3f1c-4ff9-bfec-2b74786ef45d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b7cd47b-accc-467a-a856-ab0429b31719</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9d010e4-8580-4a7c-abea-6fa30d46ca75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a389e7c4-057b-4159-827c-e3097175c174</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea5025a1-9eff-4986-bf02-1343bb8854cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a91344c-b9c0-4727-a6e5-999167519a13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>100k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36c12fb3-d235-4c81-a46a-2565bc5d14e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>100k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1de296a3-93e6-446e-913f-6970bc4e3548</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36023aeb-f92a-4d2d-844c-cde9377ab52e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b9c7ecc1-4648-44a4-bffc-6729261917f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de52c3b1-9a01-4f0a-b605-379b0dfd6426</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18e43052-4dca-41c1-9a63-d740e0301861</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ca97400-a333-4071-a402-7cf31a517d1d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd389cbd-4219-4d10-a733-eabd3201eea7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b0df074-c871-4f3b-b361-403d589d09c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a0f884c-17ec-4c41-85fb-a32e128d9f89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2c779cf5-ed7b-496f-8bc5-491abe3926fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0cf1b12a-c4ff-4b07-9b53-64cde9993d1e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>4k7</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9d40822-bd5a-4d4b-9f0f-920524a6592e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>740cdbaf-f0a5-4486-a1d3-a8abb9b81825</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6738ba82-d07d-40f8-926f-c0cc3e2efdce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfc49dc4-94c2-4543-9cb6-df15be538633</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd165ef0-33d4-44a0-aa64-5c316b8afca6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc1e8b59-b25d-49d3-9389-47873deb5b5b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>131cb64a-c743-4608-b377-bde35dbc2d31</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b595224-2808-4fe3-ab6e-8b81ca3edee3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50fd7c61-10e9-475f-87d7-e19a4735cfef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>TestPoint</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Probe" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>629553ce-9581-4062-98b1-112c8294ab6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-S3 / N16R8</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="DevKit" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd1cdc67-101c-42f1-a6ec-1fd6f23b49fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TCA9548A / 0x70</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Switch" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4cff94b-e50a-46e2-963a-573cd2877a3a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>MPU6050 / 0x68</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Motion" description=""/>
+      <property name="Sheetname" value="Hub"/>
+      <property name="Sheetfile" value="Hub.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa2a876b-fc01-4668-875a-e30b36f5c51a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Signals" part="Boundary">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Boundary</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SWITCH" type="passive"/>
+        <pin num="2" name="LOGIC" type="passive"/>
+        <pin num="3" name="HAPTIC" type="passive"/>
+        <pin num="4" name="COMMON" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="DevKit">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DevKit</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GPIO4" type="output"/>
+        <pin num="2" name="GPIO5" type="output"/>
+        <pin num="3" name="GPIO6" type="input"/>
+        <pin num="4" name="GPIO7" type="input"/>
+        <pin num="5" name="GPIO8" type="open_collector"/>
+        <pin num="6" name="GPIO9" type="open_collector"/>
+        <pin num="7" name="GPIO10" type="input"/>
+        <pin num="8" name="GPIO11" type="input"/>
+        <pin num="9" name="GPIO12" type="output"/>
+        <pin num="10" name="GPIO13" type="output"/>
+        <pin num="11" name="GPIO14" type="output"/>
+        <pin num="12" name="GPIO15" type="output"/>
+        <pin num="13" name="GPIO16" type="output"/>
+        <pin num="14" name="5V" type="power_in"/>
+        <pin num="15" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Link">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Link</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="BCLK" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="WS" type="passive"/>
+        <pin num="5" name="AUDIO" type="passive"/>
+        <pin num="6" name="LOGIC" type="passive"/>
+        <pin num="7" name="SCL" type="passive"/>
+        <pin num="8" name="SDA" type="passive"/>
+        <pin num="9" name="GND" type="passive"/>
+        <pin num="10" name="HAPTIC" type="passive"/>
+        <pin num="11" name="EN" type="passive"/>
+        <pin num="12" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Motion">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Motion</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SDA" type="bidirectional"/>
+        <pin num="2" name="SCL" type="input"/>
+        <pin num="3" name="AD0" type="input"/>
+        <pin num="4" name="VCC" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Probe">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">Probe</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Switch">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Switch</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SDA" type="bidirectional"/>
+        <pin num="2" name="SCL" type="input"/>
+        <pin num="3" name="RESET_N" type="input"/>
+        <pin num="4" name="A0" type="input"/>
+        <pin num="5" name="A1" type="input"/>
+        <pin num="6" name="A2" type="input"/>
+        <pin num="7" name="VCC" type="power_in"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="SC0" type="bidirectional"/>
+        <pin num="10" name="SD0" type="bidirectional"/>
+        <pin num="11" name="SC1" type="bidirectional"/>
+        <pin num="12" name="SD1" type="bidirectional"/>
+        <pin num="13" name="SC2" type="bidirectional"/>
+        <pin num="14" name="SD2" type="bidirectional"/>
+        <pin num="15" name="SC3" type="bidirectional"/>
+        <pin num="16" name="SD3" type="bidirectional"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Signals">
+      <uri>${KIPRJMOD}/Signals.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_H" class="Default">
+      <node ref="J1" pin="3" pinfunction="HAPTIC_3" pintype="passive"/>
+      <node ref="J2" pin="10" pinfunction="HAPTIC_10" pintype="passive"/>
+      <node ref="J3" pin="10" pinfunction="HAPTIC_10" pintype="passive"/>
+      <node ref="J4" pin="10" pinfunction="HAPTIC_10" pintype="passive"/>
+      <node ref="J5" pin="10" pinfunction="HAPTIC_10" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="TP8" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/3V3_L" class="Default">
+      <node ref="J1" pin="2" pinfunction="LOGIC_2" pintype="passive"/>
+      <node ref="J2" pin="6" pinfunction="LOGIC_6" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="LOGIC_6" pintype="passive"/>
+      <node ref="J4" pin="6" pinfunction="LOGIC_6" pintype="passive"/>
+      <node ref="J5" pin="6" pinfunction="LOGIC_6" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="VCC_7" pintype="power_in"/>
+      <node ref="U3" pin="4" pinfunction="VCC_4" pintype="power_in"/>
+    </net>
+    <net code="3" name="/5V_SW" class="Default">
+      <node ref="J1" pin="1" pinfunction="SWITCH_1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="5V_14" pintype="power_in"/>
+    </net>
+    <net code="4" name="/BCLK" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GPIO4_1" pintype="output"/>
+      <node ref="U1" pin="7" pinfunction="GPIO10_7" pintype="input"/>
+    </net>
+    <net code="5" name="/BCLK_B" class="Default">
+      <node ref="J4" pin="2" pinfunction="BCLK_2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="/BCLK_F" class="Default">
+      <node ref="J2" pin="2" pinfunction="BCLK_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+    </net>
+    <net code="7" name="/BCLK_L" class="Default">
+      <node ref="J5" pin="2" pinfunction="BCLK_2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="/BCLK_R" class="Default">
+      <node ref="J3" pin="2" pinfunction="BCLK_2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/DATA_FB" class="Default">
+      <node ref="J2" pin="5" pinfunction="AUDIO_5" pintype="passive"/>
+      <node ref="J4" pin="5" pinfunction="AUDIO_5" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="GPIO6_3" pintype="input"/>
+    </net>
+    <net code="10" name="/DATA_RL" class="Default">
+      <node ref="J3" pin="5" pinfunction="AUDIO_5" pintype="passive"/>
+      <node ref="J5" pin="5" pinfunction="AUDIO_5" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GPIO7_4" pintype="input"/>
+    </net>
+    <net code="11" name="/EN_B" class="Default">
+      <node ref="J4" pin="11" pinfunction="EN_11" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="GPIO15_12" pintype="output"/>
+    </net>
+    <net code="12" name="/EN_F" class="Default">
+      <node ref="J2" pin="11" pinfunction="EN_11" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="GPIO12_9" pintype="output"/>
+    </net>
+    <net code="13" name="/EN_L" class="Default">
+      <node ref="J5" pin="11" pinfunction="EN_11" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GPIO16_13" pintype="output"/>
+    </net>
+    <net code="14" name="/EN_R" class="Default">
+      <node ref="J3" pin="11" pinfunction="EN_11" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GPIO13_10" pintype="output"/>
+    </net>
+    <net code="15" name="/GND" class="Default">
+      <node ref="J1" pin="4" pinfunction="COMMON_4" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J2" pin="12" pinfunction="GND_12" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J3" pin="12" pinfunction="GND_12" pintype="passive"/>
+      <node ref="J3" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J3" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J4" pin="12" pinfunction="GND_12" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J4" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J5" pin="12" pinfunction="GND_12" pintype="passive"/>
+      <node ref="J5" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J5" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="TP9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="GND_15" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="A0_4" pintype="input"/>
+      <node ref="U2" pin="5" pinfunction="A1_5" pintype="input"/>
+      <node ref="U2" pin="6" pinfunction="A2_6" pintype="input"/>
+      <node ref="U2" pin="8" pinfunction="GND_8" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="AD0_3" pintype="input"/>
+      <node ref="U3" pin="5" pinfunction="GND_5" pintype="power_in"/>
+    </net>
+    <net code="16" name="/RESET_N" class="Default">
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="GPIO14_11" pintype="output"/>
+      <node ref="U2" pin="3" pinfunction="RESET_N_3" pintype="input"/>
+    </net>
+    <net code="17" name="/SC0" class="Default">
+      <node ref="J2" pin="7" pinfunction="SCL_7" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="SC0_9" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/SC1" class="Default">
+      <node ref="J3" pin="7" pinfunction="SCL_7" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="SC1_11" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/SC2" class="Default">
+      <node ref="J4" pin="7" pinfunction="SCL_7" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="SC2_13" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/SC3" class="Default">
+      <node ref="J5" pin="7" pinfunction="SCL_7" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="SC3_15" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/SCL" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="TP6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="GPIO9_6" pintype="open_collector"/>
+      <node ref="U2" pin="2" pinfunction="SCL_2" pintype="input"/>
+      <node ref="U3" pin="2" pinfunction="SCL_2" pintype="input"/>
+    </net>
+    <net code="22" name="/SD0" class="Default">
+      <node ref="J2" pin="8" pinfunction="SDA_8" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="SD0_10" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/SD1" class="Default">
+      <node ref="J3" pin="8" pinfunction="SDA_8" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="SD1_12" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="/SD2" class="Default">
+      <node ref="J4" pin="8" pinfunction="SDA_8" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="SD2_14" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="/SD3" class="Default">
+      <node ref="J5" pin="8" pinfunction="SDA_8" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="U2" pin="16" pinfunction="SD3_16" pintype="bidirectional"/>
+    </net>
+    <net code="26" name="/SDA" class="Default">
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="GPIO8_5" pintype="open_collector"/>
+      <node ref="U2" pin="1" pinfunction="SDA_1" pintype="bidirectional"/>
+      <node ref="U3" pin="1" pinfunction="SDA_1" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/WS" class="Default">
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GPIO5_2" pintype="output"/>
+      <node ref="U1" pin="8" pinfunction="GPIO11_8" pintype="input"/>
+    </net>
+    <net code="28" name="/WS_B" class="Default">
+      <node ref="J4" pin="4" pinfunction="WS_4" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="29" name="/WS_F" class="Default">
+      <node ref="J2" pin="4" pinfunction="WS_4" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+    </net>
+    <net code="30" name="/WS_L" class="Default">
+      <node ref="J5" pin="4" pinfunction="WS_4" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="/WS_R" class="Default">
+      <node ref="J3" pin="4" pinfunction="WS_4" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>
