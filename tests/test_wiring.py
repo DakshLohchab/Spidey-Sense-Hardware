@@ -1,11 +1,37 @@
 """Compare KiCad XML with the Stage 3.1 contract. No KiCad Python bindings needed."""
 import csv
+import os
 import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPORTS = Path(os.environ.get("WIRING_REPORTS", ROOT / "reports"))
+
+# Frozen from main 394bd63. Do not derive expectations from the export under test.
+BASE = {}
+MODULES = {}
+with (ROOT / "tests/stage_3_1_endpoints.csv").open() as stream:
+    for row in csv.DictReader(stream):
+        key = row["board"], row["ref"], int(row["pin"])
+        if key in BASE:
+            raise ValueError(f"Duplicate baseline endpoint {key}")
+        BASE[key] = row["net"], row["type"]
+        if row["module_function"]:
+            MODULES[key] = row["module_function"]
+
+
+def canonical(board, ref, pin, raw):
+    """Only accept the two observed spellings for this specific logical pin."""
+    expected = MODULES.get((board, ref, pin))
+    if expected and raw == expected:
+        return raw
+    if expected and raw == f"{expected}_{pin}":
+        return expected
+    raise ValueError(f"{board} {ref}.{pin}: expected {expected!r}, got {raw!r}")
+
+
 # position, header, RX GPIO, enable GPIO, mux channel, JP1
 PORTS = [
     ("F", "J2", 6, 12, 0, "1-2"),
@@ -22,8 +48,10 @@ def rows(filename):
 
 
 class Board:
-    def __init__(self, name):
-        xml = ET.parse(ROOT / "reports" / (name + ".xml"))
+    def __init__(self, name, xml=None):
+        self.name = name
+        if xml is None:
+            xml = ET.parse(REPORTS / (name + ".xml"))
         self.parts = {c.get("ref"): c for c in xml.findall("components/comp")}
         self.pins = {}
         self.types = {}
@@ -37,10 +65,18 @@ class Board:
                 self.pins[key] = net.get("name").removeprefix("/")
                 self.types[key] = node.get("pintype")
                 if ref.startswith("U"):
-                    fn = ref, node.get("pinfunction")
+                    fn = ref, canonical(name, ref, number, node.get("pinfunction"))
                     if fn in self.functions:
                         raise ValueError(f"Duplicate module signal {fn}")
                     self.functions[fn] = key
+
+        required = {(ref, pin) for board, ref, pin in MODULES if board == name}
+        if missing := required - self.pins.keys():
+            raise ValueError(f"Missing module endpoints {missing}")
+
+    def endpoint_map(self):
+        return {(self.name, ref, pin): (net, self.types[ref, pin])
+                for (ref, pin), net in self.pins.items()}
 
     def signal(self, ref, function):
         return self.pins[self.functions[ref, function]]
@@ -61,14 +97,27 @@ class Wiring(unittest.TestCase):
         self.assertEqual(comp.find("property[@name='dnp']") is not None, optional, ref)
         self.assertEqual((board.pins[ref, 1], board.pins[ref, 2]), (left, right), ref)
 
+    def test_endpoint_delta(self):
+        self.assertEqual(self.h.endpoint_map() | self.p.endpoint_map(),
+                         BASE | {("Pod", "TP1", 1): ("EN", "passive")})
+
     def test_erc_findings(self):
-        # Compare with the reviewed findings. The raw reports still contain errors.
+        # KiCad 10 appends its default ignored-check list after the summary.
         for name, pins in [("Hub", [("U1", "14"), ("U1", "15"), ("U2", "7")]),
                            ("Pod", [("U1", "5"), ("U1", "6"), ("U2", "5")])]:
-            report = (ROOT / "reports" / (name + ".rpt")).read_text()
-            self.assertIn("Errors 3  Warnings 0", report)
-            self.assertEqual(report.count("[power_pin_not_driven]"), 3)
-            self.assertCountEqual(re.findall(r"Symbol (U[0-9]+) Pin ([0-9]+)", report), pins)
+            report = (REPORTS / (name + ".rpt")).read_text(encoding="utf-8")
+            summary = re.findall(
+                r"ERC messages:\s*(\d+)\s+Errors:?\s*(\d+)\s+Warnings:?\s*(\d+)", report)
+            self.assertEqual(summary, [("3", "3", "0")], name)
+            blocks = re.split(r"(?m)^\s*(?=\[\w+\]:)", report)[1:]
+            actual = []
+            for block in blocks:
+                self.assertTrue(block.startswith("[power_pin_not_driven]:"), block)
+                self.assertEqual(re.findall(r"(?m)^\s*;\s*(\w+)", block), ["error"])
+                matches = re.findall(r"Symbol\s+(\S+)\s+Pin\s+(\d+)\b", block)
+                self.assertEqual(len(matches), 1, block)
+                actual.extend(matches)
+            self.assertCountEqual(actual, pins, name)
 
     def test_controller_and_reference_header(self):
         contract = {
@@ -132,6 +181,27 @@ class Wiring(unittest.TestCase):
         self.assertEqual({self.h.pins[f"TP{i}", 1] for i in range(1, 10)},
                          {"BCLK", "WS", "DATA_FB", "DATA_RL", "SCL", "SDA", LOGIC, HAPTIC, GROUND})
 
+    def check_enable(self):
+        self.assertEqual(self.p.pins["TP1", 1], "EN", "probe net")
+        self.assertEqual(self.p.endpoints("EN"),
+                         {("TP1", 1), ("J1", 11), ("R2", 1), self.p.functions["U2", "EN"]})
+        self.part(self.p, "R2", "10k", "EN", GROUND)
+        self.assertEqual(self.p.parts["TP1"].findtext("value"), "TP_EN")
+        self.assertIsNone(self.p.parts["TP1"].find("property[@name='dnp']"))
+
+    def test_enable_probe(self):
+        self.check_enable()
+
+    def test_reject_misplaced_probe(self):
+        self.p.pins["TP1", 1] = GROUND
+        with self.assertRaisesRegex(AssertionError, "probe net"):
+            self.check_enable()
+
+    def test_hybrid_terminations(self):
+        self.assertEqual(self.p.parts["J1"].find("libsource").get("part"), "Solder12")
+        for _, jack, *_ in PORTS:
+            self.assertEqual(self.h.parts[jack].find("libsource").get("part"), "Link")
+
     def test_floating_motor(self):
         for pin, fn in [(1, "OUT+"), (2, "OUT-")]:
             net = self.p.signal("U2", fn)
@@ -142,6 +212,7 @@ class Wiring(unittest.TestCase):
         # Never merge separate instances by local label alone.
         self.assertEqual(len(self.cables), 48)
         slots = set()
+        enables = set()
         for pos, jack, rx, en, channel, expected_bridge in PORTS:
             pod = self.p
             connections = {}
@@ -169,6 +240,10 @@ class Wiring(unittest.TestCase):
                                ("EN", self.h.signal("U1", f"GPIO{en}")),
                                ("VDD", HAPTIC), ("GND", GROUND)]:
                 self.assertEqual(connections[pod.signal("U2", fn)], target, f"{pos} {fn}")
+            probe = connections[pod.pins["TP1", 1]]
+            self.assertEqual(probe, self.h.signal("U1", f"GPIO{en}"))
+            self.assertNotIn(probe, enables)
+            enables.add(probe)
             line = connections[pod.pins["R1", 2]]
             self.assertEqual(line, self.h.signal("U1", f"GPIO{rx}"))
             bridges = {r["JP1"] for r in contacts}
@@ -206,6 +281,57 @@ class Wiring(unittest.TestCase):
             self.p.pins[pin] = LOGIC
         with self.assertRaisesRegex(AssertionError, "F.10 pod contact"):
             self.assembly()
+
+
+class ExportCompatibility(unittest.TestCase):
+    def test_names_and_order(self):
+        for name in ("Hub", "Pod"):
+            xml = ET.parse(REPORTS / f"{name}.xml")
+            for node in xml.findall("nets/net/node"):
+                ref, pin = node.get("ref"), int(node.get("pin"))
+                if ref.startswith("U"):
+                    node.set("pinfunction", MODULES[name, ref, pin])
+            plain = Board(name, xml)
+            nets = xml.find("nets")
+            nets[:] = reversed(nets)
+            for net in nets:
+                net[:] = reversed(net)
+                for node in net:
+                    if node.get("ref").startswith("U"):
+                        node.set("pinfunction", node.get("pinfunction") + "_" + node.get("pin"))
+            suffixed = Board(name, xml)
+            self.assertEqual(plain.endpoint_map(), suffixed.endpoint_map())
+            self.assertEqual(plain.functions, suffixed.functions)
+            self.assertEqual(plain.functions, Board(name).functions)
+
+    def test_meaningful_endings(self):
+        for ref, pin, fn in [("U1", 7, "GPIO10"), ("U2", 3, "RESET_N"),
+                             ("U2", 9, "SC0"), ("U2", 10, "SD0")]:
+            self.assertEqual(canonical("Hub", ref, pin, fn), fn)
+            self.assertEqual(canonical("Hub", ref, pin, f"{fn}_{pin}"), fn)
+        self.assertEqual(canonical("Pod", "U2", 4, "IN/TRIG_4"), "IN/TRIG")
+
+    def test_invalid_module_names(self):
+        for bad in ("SCK_2", "SCK_1_1", "SCK_01", "SDA", "WS", "", None):
+            with self.subTest(raw=bad), self.assertRaises(ValueError):
+                xml = ET.parse(REPORTS / "Pod.xml")
+                node = xml.find("nets/net/node[@ref='U1'][@pin='1']")
+                if bad is None:
+                    del node.attrib["pinfunction"]
+                else:
+                    node.set("pinfunction", bad)
+                Board("Pod", xml)
+
+    def test_missing_or_duplicate_endpoint(self):
+        xml = ET.parse(REPORTS / "Pod.xml")
+        node = xml.find("nets/net/node[@ref='U1'][@pin='6']")
+        parent = next(net for net in xml.findall("nets/net") if node in net)
+        parent.remove(node)
+        with self.assertRaisesRegex(ValueError, "Missing module"):
+            Board("Pod", xml)
+        parent.extend([node, node])
+        with self.assertRaisesRegex(ValueError, "Duplicate XML"):
+            Board("Pod", xml)
 
 
 if __name__ == "__main__":

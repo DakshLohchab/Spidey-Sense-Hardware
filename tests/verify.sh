@@ -1,14 +1,22 @@
 #!/usr/bin/env bash
-# Regenerate all evidence from the editable projects before checking connectivity.
+# Stage new evidence in an empty directory. Never test stale exports.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p reports
+export LC_ALL=C
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
 kicad-cli version
 for name in Hub Pod; do
     sheet="hardware/$name/$name.kicad_sch"
-    kicad-cli sch erc -o "reports/$name.rpt" "$sheet"
-    tail -1 "reports/$name.rpt"
-    kicad-cli sch export netlist --format kicadxml -o "reports/$name.xml" "$sheet"
-    kicad-cli sch export pdf -o "reports/$name.pdf" "$sheet"
+    kicad-cli sch erc -o "$stage/$name.rpt" "$sheet"
+    grep 'ERC messages:' "$stage/$name.rpt"
+    kicad-cli sch export netlist --format kicadxml -o "$stage/$name.xml" "$sheet"
+    kicad-cli sch export pdf -o "$stage/$name.pdf" "$sheet"
+    for ext in rpt xml pdf; do
+        test -s "$stage/$name.$ext"
+    done
 done
-python3 tests/test_wiring.py
+WIRING_REPORTS="$stage" python3 tests/test_wiring.py
+mkdir -p reports
+cp "$stage"/{Hub,Pod}.{rpt,xml,pdf} reports/
+echo "Regression passed with six unresolved power errors. Power and fabrication on HOLD."
