@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/Spidey-Sense-Hardware/hardware/Pod/Pod.kicad_sch</source>
+    <date>2027-01-01T10:56:50+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SPIDY SENSE   /   POD     -     DRAFT</title>
+        <company>Signal interfaces   /   HOLD for review</company>
+        <rev>3.1</rev>
+        <date/>
+        <source>Pod.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a98431ea-c72f-498b-bbad-237598035603</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>KEYED 2x6</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Link" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86d48b59-dcee-4a96-91b0-7a29a13eae3d</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>OFF-BOARD</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Motor" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>730f5dd1-0252-42d9-ad51-58b01f3ddff7</tstamps>
+    </comp>
+    <comp ref="JP1">
+      <value>SELECT ONE</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Slot" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36ddbeba-9254-44ee-9ce4-740e53403e2a</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>33</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36de5055-075f-4508-9b4b-db09ae8234ff</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6327cfae-9649-4db2-8fc3-41576517b3ac</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>INMP441</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Microphone" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cab1f51a-613b-4558-a8a7-3e6372506376</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>DRV2605L / 0x5A</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Signals" part="Haptics" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Pod.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed4d71fb-28ec-4896-9820-fb1621da4103</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Signals" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Haptics">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Haptics</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SCL" type="input"/>
+        <pin num="2" name="SDA" type="bidirectional"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IN/TRIG" type="input"/>
+        <pin num="5" name="VDD" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="OUT+" type="output"/>
+        <pin num="8" name="OUT-" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Link">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Link</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="BCLK" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="WS" type="passive"/>
+        <pin num="5" name="AUDIO" type="passive"/>
+        <pin num="6" name="LOGIC" type="passive"/>
+        <pin num="7" name="SCL" type="passive"/>
+        <pin num="8" name="SDA" type="passive"/>
+        <pin num="9" name="GND" type="passive"/>
+        <pin num="10" name="HAPTIC" type="passive"/>
+        <pin num="11" name="EN" type="passive"/>
+        <pin num="12" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Microphone">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Microphone</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SCK" type="input"/>
+        <pin num="2" name="WS" type="input"/>
+        <pin num="3" name="SD" type="tri_state"/>
+        <pin num="4" name="L/R" type="input"/>
+        <pin num="5" name="VDD" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Motor">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Motor</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT+" type="passive"/>
+        <pin num="2" name="OUT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Signals" part="Slot">
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Slot</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="LOW" type="passive"/>
+        <pin num="2" name="L/R" type="passive"/>
+        <pin num="3" name="HIGH" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Signals">
+      <uri>/workspace/Spidey-Sense-Hardware/hardware/Pod/Signals.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_H" class="Default">
+      <node ref="J1" pin="10" pinfunction="HAPTIC" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="2" name="/3V3_L" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="6" pinfunction="LOGIC" pintype="passive"/>
+      <node ref="JP1" pin="3" pinfunction="HIGH" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="3" name="/AUDIO" class="Default">
+      <node ref="J1" pin="5" pinfunction="AUDIO" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="/BCLK" class="Default">
+      <node ref="J1" pin="2" pinfunction="BCLK" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="SCK" pintype="input"/>
+    </net>
+    <net code="5" name="/EN" class="Default">
+      <node ref="J1" pin="11" pinfunction="EN" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="6" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="12" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="9" pinfunction="GND" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="LOW" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="IN/TRIG" pintype="input"/>
+      <node ref="U2" pin="6" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="7" name="/MIC_SD" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="SD" pintype="tri_state"/>
+    </net>
+    <net code="8" name="/MOT_N" class="Default">
+      <node ref="J2" pin="2" pinfunction="OUT-" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="OUT-" pintype="output"/>
+    </net>
+    <net code="9" name="/MOT_P" class="Default">
+      <node ref="J2" pin="1" pinfunction="OUT+" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="OUT+" pintype="output"/>
+    </net>
+    <net code="10" name="/SCL" class="Default">
+      <node ref="J1" pin="7" pinfunction="SCL" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="11" name="/SDA" class="Default">
+      <node ref="J1" pin="8" pinfunction="SDA" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/SLOT" class="Default">
+      <node ref="JP1" pin="2" pinfunction="L/R" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="L/R" pintype="input"/>
+    </net>
+    <net code="13" name="/WS" class="Default">
+      <node ref="J1" pin="4" pinfunction="WS" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="WS" pintype="input"/>
+    </net>
+  </nets>
+</export>
