@@ -9,7 +9,7 @@ driver_off,0.007,mA,documented,4 to 7 uA typ/max,DRV2605L shutdown EN low at tab
 chip_vin,2.7,V,documented,>=2.7 for 1.5 A point,"TPS631000 feature condition, not cell cutoff",https://raw.githubusercontent.com/kiu/S32Battery/e2231e39cc0847e66cc50a371f5078a1a46e980a/hardware/datasheets/C5219190_TPS631000_buck-boost-converter.pdf
 chip_output,1.5,A,documented,conditional,"TPS631000 chip at 3.3 V out and VIN >= 2.7 V, no board guarantee",https://raw.githubusercontent.com/kiu/S32Battery/e2231e39cc0847e66cc50a371f5078a1a46e980a/hardware/datasheets/C5219190_TPS631000_buck-boost-converter.pdf
 q1,0.085,ohm,documented,max at stated point,"AO3401 at VGS -2.5 V ID -2 A TJ 25 C, hot resistance TBD",https://raw.githubusercontent.com/IliyaZak/Retekess-v115-firmware/b07899582edc7638927a03c445881b45c1054411/datasheet%27s/AO3401%5B1%5D.pdf
-target,1,A,assumed,requirement,"Continuous design target, not an observed load",N/A
+target,1,A,assumed,requirement,"Provisional supply sizing target and stress case only",N/A
 eta_demo,0.85,fraction,assumed,scenario only,"Illustrative only, no efficiency evidence",N/A
 vin_demo,3,V,assumed,scenario only,Illustrative U4 terminal voltage,N/A
 oc_demo,3,V,assumed,scenario only,Separate hypothetical open-circuit low-cell case,N/A
@@ -33,7 +33,7 @@ breakouts,,mA,unknown,TBD,All excess board currents including LEDs,TBD
 pulls,,mA,unknown,TBD,"Bus duty and fitted pulls, reset and GPIO bias currents",TBD
 lra,,mA,unknown,TBD,One active driver total supply waveform including LRA and EN bias,TBD
 erm,,mA,unknown,TBD,One active driver total supply waveform including ERM start or stall and EN bias,TBD
-startup,,mA,unknown,TBD,"Concurrent board startup load, excluding modeled capacitance",TBD
+startup,,mA,unknown,TBD,"Controller startup only, excludes DevKit overhead and modeled capacitance",TBD
 fault,,A,unknown,TBD,"Available cell fault and clearing waveform, compare downstream limited fault",TBD
 efficiency,,fraction,unknown,TBD,"Module versus voltage, load, temperature and mode",https://7semi.com/7semi-dc-dc-buck-boost-converter-1-6v-5-5v-in-3-3v-1-5a-out-tps631000/
 module_capacity,,A,unknown,TBD,Continuous over loaded VIN range and thermal envelope,https://7semi.com/7semi-dc-dc-buck-boost-converter-1-6v-5-5v-in-3-3v-1-5a-out-tps631000/
@@ -45,3 +45,26 @@ aux,,mA,unknown,TBD,Input-side parasitic loads outside converter efficiency,TBD
 pod_loop,,ohm,unknown,TBD,Actual worst cable and shared return,TBD
 installed_c,,uF,unknown,TBD,Effective input and output bypass inventory,TBD
 actual_price,,INR,unknown,TBD,"Full landed BOM including stock, tax and contingency",TBD
+devkit_stream_total,,mA,unknown,TBD,"Whole DevKit stream instead of esp_stream and devkit, never sum together",TBD
+wifi_rx,95,mA,documented,peak test point,"WROOM-1 v1.8 table 6-4 HT20 RX CPU idle peripherals off 3.3 V 25 C",https://raw.githubusercontent.com/vdubyna/beatroot-work/db6414efc8c216cc459fdf15471f2ebfd0d3e2b1/docs/reference/datasheets/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+wifi_ht,286,mA,documented,peak test point,WROOM-1 v1.8 table 6-4 HT20 TX MCS7 17.5 dBm 100% duty 3.3 V 25 C,https://raw.githubusercontent.com/vdubyna/beatroot-work/db6414efc8c216cc459fdf15471f2ebfd0d3e2b1/docs/reference/datasheets/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+wifi_b,355,mA,documented,peak test point,WROOM-1 v1.8 table 6-4 802.11b 1 Mbps TX 20.5 dBm 100% duty 3.3 V 25 C,https://raw.githubusercontent.com/vdubyna/beatroot-work/db6414efc8c216cc459fdf15471f2ebfd0d3e2b1/docs/reference/datasheets/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+tx_duty,0.2,fraction,assumed,example,Remaining time RX,N/A
+tap_duty,0.02,fraction,assumed,example,One driver active share,N/A
+tap_demo,200,mA,assumed,example,One active driver total supply current,N/A
+cpu_demo,25,mA,assumed,example,Increment over radio proxy,N/A
+boards_demo,15,mA,assumed,example,Average board overhead,N/A
+control_demo,1,mA,assumed,example,Average controls and pulls,N/A
+boards_tx,30,mA,assumed,example,TX board and processing overhead,N/A
+control_tx,3.2,mA,assumed,example,TX control and pulls,N/A
+mic_typ,2.2,mA,documented,typical,Each running INMP441 under mic_run conditions,https://raw.githubusercontent.com/Belal-Elshinnawey/audio_spatial_filter/ea729d62cc6b914c73da9463f79cdebd0b2ddc56/INMP441.pdf
+off_typ,0.004,mA,documented,typical,Each DRV2605L under driver_off conditions,https://raw.githubusercontent.com/ssheld/stm32-drv2605l-library/0df957210fdd4cb29c26862da4f544f0959bfc4f/datasheets/drv2605l_datasheet.pdf
+mux_demo,0.006,mA,documented,typical,Same TCA9548A test point as mux at 3.6 V and 100 kHz,https://raw.githubusercontent.com/mcauser/micropython-tca9548a/1a80d15bd245028b0ce4657cc1bc3f023aa860cd/docs/tca9548a.pdf
+screen,3,V,assumed,screen,Provisional loaded U4 engineering check only,N/A
+common_demo,0.05,ohm,assumed,example,Shared portion already inside pod_loop_demo,N/A
+other_demo,0.1,A,assumed,example,Additional steady current in shared return only,N/A
+bulk_demo,47,uF,assumed,example,Additional effective haptic option only,N/A
+erm_start,,mA,unknown,TBD,ERM startup supply waveform,TBD
+stall,,mA,unknown,TBD,Stall under actual limiting,TBD
+overdrive,,mA,unknown,TBD,LRA overdrive supply waveform,TBD
+calibration,,mA,unknown,TBD,Calibration supply waveform,TBD

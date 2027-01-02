@@ -11,6 +11,8 @@ Hub,C5,100n DNP option,1,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,"Che
 Hub,C5,100n DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
 Hub,C6,10u DNP option,1,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
 Hub,C6,10u DNP option,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,"Check effective capacitance, voltage rating, stability and inrush",HOLD
+Hub,C7,100n ADC filter,1,VIN_DIV,TBD,TBD,Phase 3.2.1 option,logical only,"Check effective capacitance, leakage and decay",HOLD
+Hub,C7,100n ADC filter,2,GND,TBD,TBD,Phase 3.2.1 option,logical only,"Check effective capacitance, leakage and decay",HOLD
 Hub,F1,DC fuse TBD,1,IN / PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Coordinate interrupt rating, time-current curve and pack protection",HOLD
 Hub,F1,DC fuse TBD,2,OUT / FUSED,TBD,TBD,Phase 3.2 design intent,logical only,"Coordinate interrupt rating, time-current curve and pack protection",HOLD
 Hub,J1,Polarized protected 1S input TBD,1,PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Verify lead protection, polarity at mating face and DC rating",HOLD
@@ -70,6 +72,12 @@ Hub,R22,10k provisional,1,Q_GATE,TBD,TBD,Phase 3.2 design intent,logical only,Ch
 Hub,R22,10k provisional,2,GND,TBD,TBD,Phase 3.2 design intent,logical only,Check gate leakage and reset/startup waveform,HOLD
 Hub,R23,0R current-rated bridge TBD,1,3V3_L,TBD,TBD,Phase 3.2 design intent,logical only,Check loop drop and pulse heating with link fitted,HOLD
 Hub,R23,0R current-rated bridge TBD,2,3V3_H,TBD,TBD,Phase 3.2 design intent,logical only,Check loop drop and pulse heating with link fitted,HOLD
+Hub,R24,100k divider top DNP,1,BAT_SW,TBD,TBD,Phase 3.2.1 option,logical only,"Verify leakage and tolerance, keep open",HOLD
+Hub,R24,100k divider top DNP,2,VIN_DIV,TBD,TBD,Phase 3.2.1 option,logical only,"Verify leakage and tolerance, keep open",HOLD
+Hub,R25,100k divider bleed,1,VIN_DIV,TBD,TBD,Phase 3.2.1 option,logical only,Verify bleed and tolerance,HOLD
+Hub,R25,100k divider bleed,2,GND,TBD,TBD,Phase 3.2.1 option,logical only,Verify bleed and tolerance,HOLD
+Hub,R26,0R ADC disconnect DNP,1,VIN_DIV,TBD,TBD,Phase 3.2.1 option,logical only,Keep open pending backfeed and isolation review,HOLD
+Hub,R26,0R ADC disconnect DNP,2,ADC_BAT,TBD,TBD,Phase 3.2.1 option,logical only,Keep open pending backfeed and isolation review,HOLD
 Hub,SW1,DC master TBD,1,IN / PROTECTED,TBD,TBD,Phase 3.2 design intent,logical only,"Check inrush, contact resistance and DC break rating",HOLD
 Hub,SW1,DC master TBD,2,OUT / BAT_SW,TBD,TBD,Phase 3.2 design intent,logical only,"Check inrush, contact resistance and DC break rating",HOLD
 Hub,TP10,Test access TBD,1,PACK_POS,TBD,TBD,Phase 3.2 design intent,logical only,"Check probe clearance, polarity, insulation and short risk",HOLD
@@ -92,6 +100,7 @@ Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,12,GPIO15 / EN_B,TBD,TBD,DevKitC-1 v1.1
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,13,GPIO16 / EN_L,TBD,TBD,DevKitC-1 v1.1 reference only J1.9,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,14,3V3 / 3V3_L,TBD,TBD,DevKitC-1 v1.1 reference only,logical only,"Check 3V3 injection, regulator reverse paths and socket removal for USB",HOLD
 Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,15,GND,TBD,TBD,DevKitC-1 v1.1 reference only,logical only,"Confirm module marking and header order, spacing, voltage and USB paths",HOLD
+Hub,U1,ESP32-S3 N16R8 DevKit variant TBD,16,GPIO1 / ADC_BAT,TBD,TBD,DevKitC-1 v1.1 reference J3.4 only,logical only,Check GPIO1 availability and power-off injection before enabling,HOLD
 Hub,U2,TCA9548A breakout SKU TBD,1,SDA,TBD,TBD,TI SCPS207G chip only,logical only,"Trace channels, RESET access, straps and all pull-up rails",HOLD
 Hub,U2,TCA9548A breakout SKU TBD,2,SCL,TBD,TBD,TI SCPS207G chip only,logical only,"Trace channels, RESET access, straps and all pull-up rails",HOLD
 Hub,U2,TCA9548A breakout SKU TBD,3,RESET_N,TBD,TBD,TI SCPS207G chip only,logical only,"Trace channels, RESET access, straps and all pull-up rails",HOLD

@@ -1,5 +1,7 @@
 # Phase 3.2 | Power review
 
+> **Historical revision.** See the [Phase 3.2.1 review](Stage_3_2_1_review.md) for the revised calculator and monitoring option. The [original 9.0.2 exports](../reports/stage-3-2/kicad-9.0.2/) are archived separately. Links below to working reports and tables follow the current revision.
+
 **Digital wiring passes review. Powering and fabrication remain on HOLD.** This is a schematic and calculation exercise for one rear Hub and four identical Pods. No measurements, purchases, battery handling, power-up or charging took place.
 
 ## What changes for the builder
