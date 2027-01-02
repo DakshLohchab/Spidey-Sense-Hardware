@@ -1,4 +1,4 @@
-"""Compare KiCad XML with the Phase 3.2 contract. No KiCad Python bindings needed."""
+"""Compare KiCad XML with the Phase 3.2.1 contract. No KiCad Python bindings needed."""
 import csv
 import os
 import re
@@ -24,6 +24,7 @@ with (ROOT / "tests/stage_3_1_endpoints.csv").open() as stream:
 
 # Design intent, independent of the XML under test. J1 is replaced in full.
 MODULES["Hub", "U1", 14] = "3V3"
+MODULES["Hub", "U1", 16] = "GPIO1"
 POWER_FUNCTIONS = {
     "J1": ("PACK_POS", "GND"), "F1": ("IN", "OUT"), "Q1": ("G", "S", "D"),
     "SW1": ("IN", "OUT"), "U4": ("VIN", "GND_IN", "VOUT_3V3", "GND_OUT"),
@@ -115,7 +116,10 @@ class Wiring(unittest.TestCase):
         expected = {k: v for k, v in BASE.items() if k[:2] != ("Hub", "J1")}
         expected["Pod", "TP1", 1] = ("EN", "passive")
         expected["Hub", "U1", 14] = (LOGIC, "power_in")
+        expected["Hub", "U1", 16] = ("ADC_BAT", "input")
         new = {
+            "R24": ("BAT_SW", "VIN_DIV"), "R25": ("VIN_DIV", GROUND),
+            "C7": ("VIN_DIV", GROUND), "R26": ("VIN_DIV", "ADC_BAT"),
             "J1": ("PACK_POS", GROUND), "F1": ("PACK_POS", "FUSED"),
             "Q1": ("Q_GATE", "PROTECTED", "FUSED"), "R22": ("Q_GATE", GROUND),
             "SW1": ("PROTECTED", "BAT_SW"), "U4": ("BAT_SW", GROUND, LOGIC, GROUND),
@@ -135,6 +139,7 @@ class Wiring(unittest.TestCase):
     def check_power(self, h):
         # Fitted topology only. U4 is a conversion boundary, R23 a conductive edge.
         dnp = {f"R{i}" for i in range(12, 22)} | {f"C{i}" for i in range(1, 7)}
+        dnp.update({"R24", "R26"})
         fitted = {ref for ref in h.parts if h.fitted(ref)}
         self.assertEqual(set(h.parts) - fitted, dnp)
         self.assertTrue(all(self.p.fitted(ref) for ref in self.p.parts))
@@ -174,7 +179,8 @@ class Wiring(unittest.TestCase):
             for (ref, pin), net in board.pins.items():
                 if (ref.startswith(("U", "J")) or (board is self.p and ref == "TP1")
                         or (board is self.h and (ref in POWER_FUNCTIONS or ref.startswith("C")
-                            or ref in {"R22", "R23", "TP10", "TP11", "TP12", "TP13", "TP14"}))):
+                            or ref in {"R22", "R23", "R24", "R25", "R26",
+                                        "TP10", "TP11", "TP12", "TP13", "TP14"}))):
                     expected[board.name, ref, pin] = net
         self.assertEqual(audit, expected)
 
@@ -188,6 +194,51 @@ class Wiring(unittest.TestCase):
         for i, rail in enumerate(["BAT_SW", LOGIC, HAPTIC]):
             self.part(self.h, f"C{2*i+1}", "100n", rail, GROUND, True)
             self.part(self.h, f"C{2*i+2}", "10u", rail, GROUND, True)
+
+    def check_monitor(self, h):
+        self.assertEqual(h.signal("U1", "GPIO1"), "ADC_BAT")
+        self.assertEqual(h.types["U1", 16], "input")
+        self.part(h, "R24", "100k", "BAT_SW", "VIN_DIV", True)
+        self.part(h, "R25", "100k", "VIN_DIV", GROUND)
+        self.part(h, "C7", "100n", "VIN_DIV", GROUND)
+        self.part(h, "R26", "0R", "VIN_DIV", "ADC_BAT", True)
+        self.assertEqual(h.endpoints("ADC_BAT"), {("U1", 16), ("R26", 2)})
+        self.assertEqual(h.endpoints("VIN_DIV"), {("R24", 2), ("R25", 1), ("C7", 1), ("R26", 1)})
+        # Populate either or both options in memory. Only R24 may feed the divider.
+        for options in (set(), {"R24"}, {"R26"}, {"R24", "R26"}):
+            connected = {"ADC_BAT"}
+            if "R26" in options:
+                connected.update(h.pins["R26", i] for i in (1, 2))
+            self.assertTrue(connected.isdisjoint({"PACK_POS", "FUSED", "PROTECTED", "BAT_SW"}))
+            loads = {pin for net in connected for pin in h.endpoints(net)
+                     if h.fitted(pin[0]) or pin[0] in options}
+            self.assertEqual(("R24", 2) in loads, len(options) == 2)
+            self.assertEqual(("R25", 1) in loads, "R26" in options)
+
+    def test_monitor_and_sources(self):
+        self.check_monitor(self.h)
+        self.assertEqual({(board.name, ref, pin) for board in (self.h, self.p)
+                          for (ref, pin), kind in board.types.items() if kind == "power_out"},
+                         {("Hub", "U4", 3)})
+
+    def test_reject_monitor_faults(self):
+        for ref in ("R24", "R26", "R25", "C7"):
+            h = Board("Hub")
+            part = h.parts[ref]
+            if h.fitted(ref):
+                ET.SubElement(part, "property", name="dnp")
+            else:
+                part.remove(part.find("property[@name='dnp']"))
+            with self.subTest(ref=ref), self.assertRaises(AssertionError):
+                self.check_monitor(h)
+        for key in [("U1", 16), ("R26", 1), ("R25", 2)]:
+            h = Board("Hub")
+            h.pins[key] = "BAT_SW"
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                self.check_monitor(h)
+        self.h.parts["R24"].find("value").text = "0R"
+        with self.assertRaises(AssertionError):
+            self.check_monitor(self.h)
 
     def test_reject_power_faults(self):
         for ref, pin, net in [("F1", 2, "PACK_POS"), ("SW1", 1, "FUSED"),
@@ -246,11 +297,16 @@ class Wiring(unittest.TestCase):
         }
         modes = {"IN": "input", "OUT": "output", "OD": "open_collector"}
         mapping = rows("pinmap.csv")
+        monitor = [r for r in mapping if r["GPIO"] == "1"]
+        self.assertEqual(monitor, [dict(GPIO="1", reference_J1_only="", reference_J3_only="4",
+                                        net="ADC_BAT", mode="IN", function="ADC1_CH0_optional_DNP")])
+        mapping.remove(monitor[0])
+        self.assertTrue(all(r["reference_J3_only"] == "" for r in mapping))
         self.assertEqual(len(mapping), len(contract))
         self.assertEqual({int(r["GPIO"]): (int(r["reference_J1_only"]), r["net"], r["mode"])
                           for r in mapping}, contract)
         self.assertEqual({fn for ref, fn in self.h.functions if ref == "U1"},
-                         {"3V3", "GND"} | {f"GPIO{i}" for i in contract})
+                         {"3V3", "GND", "GPIO1"} | {f"GPIO{i}" for i in contract})
         for gpio, (_, net, mode) in contract.items():
             pin = self.h.functions["U1", f"GPIO{gpio}"]
             self.assertEqual(self.h.pins[pin], net)
@@ -283,7 +339,7 @@ class Wiring(unittest.TestCase):
         for i, bus in enumerate("SDA SCL SC0 SD0 SC1 SD1 SC2 SD2 SC3 SD3".split()):
             self.part(self.h, f"R{12+i}", "4k7", bus, LOGIC if i < 2 else HAPTIC, True)
         self.assertEqual({r for r in self.h.parts if r.startswith("R")},
-                         {f"R{i}" for i in range(1, 24)})
+                         {f"R{i}" for i in range(1, 27)})
         self.assertEqual({r for r in self.p.parts if r.startswith("R")}, {"R1", "R2"})
 
     def test_boundaries_and_probes(self):
